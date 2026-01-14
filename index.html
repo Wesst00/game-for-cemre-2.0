@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Kalbi Yakala 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    font-family:Arial,sans-serif;
+    overflow:hidden;
+}
+.game{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+    width:330px;
+}
+#heart{
+    font-size:44px;
+    position:absolute;
+    cursor:pointer;
+    user-select:none;
+}
+.score{
+    font-size:18px;
+    margin-bottom:10px;
+}
+.message{
+    margin-top:10px;
+    font-size:16px;
+    min-height:45px;
+}
+.confetti{
+    position:fixed;
+    width:10px;
+    height:10px;
+    animation:fall 3s linear infinite;
+}
+@keyframes fall{
+    from{transform:translateY(-10px)}
+    to{transform:translateY(100vh)}
+}
+</style>
+</head>
+<body>
+
+<div class="game" id="box">
+    <h2>Cemre 💖</h2>
+    <p>Kalbi yakala 😏</p>
+    <div class="score">Puan: <span id="score">0</span>/10</div>
+    <div class="message" id="message"></div>
+</div>
+
+<div id="heart">💗</div>
+
+<script>
+const heart = document.getElementById("heart");
+const scoreEl = document.getElementById("score");
+const messageEl = document.getElementById("message");
+const box = document.getElementById("box");
+
+let score = 0;
+
+const messages = [
+    "Aferin 😌",
+    "Patates püresi gibi gidiyorsun 🥔🔥",
+    "Domates püresi… iyi gidiyorsun 🍅😏",
+    "Fıstık ezmesi… süpersin 🥜💖",
+    "İyisin caqqal 😎",
+    "Dur dur bu çok iyi 😳",
+    "Cidden yakalıyorsun ha 😏",
+    "Refleksler uçmuş 🚀",
+    "Sonlara geldik dikkat 😈",
+    "EFSANESİN 💘🔥"
+];
+
+function moveHeart(){
+    heart.style.left = Math.random() * (window.innerWidth - 60) + "px";
+    heart.style.top = Math.random() * (window.innerHeight - 60) + "px";
+}
+moveHeart();
+
+heart.addEventListener("click", () => {
+    score++;
+    scoreEl.textContent = score;
+    messageEl.textContent = messages[score - 1] || "";
+    moveHeart();
+
+    // oyun ilerledikçe hızlansın
+    heart.style.transition = `all ${Math.max(0.1, 0.4 - score*0.03)}s`;
+
+    if(score === 10){
+        win();
+    }
+});
+
+function win(){
+    box.innerHTML = `
+        <h2>🎉 KAZANDIN 🎉</h2>
+        <p>
+            Kalbimi 10/10 yakaladın 😎💖<br>
+            Artık çıkıyoruz 😉
+        </p>
+    `;
+    heart.remove();
+
+    for(let i = 0; i < 180; i++){
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = `hsl(${Math.random() * 360},100%,50%)`;
+        c.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 3000);
+    }
+}
+</script>
+
+</body>
+</html>
